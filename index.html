@@ -4,148 +4,210 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MeshDoor | Aluminium Mosquito Mesh Doors</title>
+<title>MeshDoor | Aluminium Mesh Doors</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-    <div class="logo">MESHDOOR</div>
+    <div class="logo">MESH<span>DOOR</span></div>
     <nav>
         <a href="#home" data-en="Home" data-te="హోమ్">Home</a>
         <a href="#products" data-en="Our Doors" data-te="మా తలుపులు">Our Doors</a>
-        <a href="#about" data-en="About" data-te="మా గురించి">About</a>
         <a href="#contact" data-en="Contact" data-te="సంప్రదించండి">Contact</a>
-
-        <select id="language" onchange="changeLanguage()">
-            <option value="en">English</option>
-            <option value="te">తెలుగు</option>
-        </select>
+        <button class="owner-btn" onclick="showLogin()">Owner Login</button>
     </nav>
 </header>
 
+<!-- LANGUAGE WELCOME SCREEN -->
+<div class="welcome" id="welcome">
+    <div class="welcome-box">
+        <h1>MESH<span>DOOR</span></h1>
+        <p>Welcome to Your Trusted Aluminium Mesh Door Store</p>
+        <h2>Choose Your Language / మీ భాషను ఎంచుకోండి</h2>
+        <button onclick="selectLanguage('en')">English</button>
+        <button onclick="selectLanguage('te')">తెలుగు</button>
+    </div>
+</div>
+
+<!-- CUSTOMER HOME -->
+<main id="customerSide">
+
 <section class="hero" id="home">
     <div class="hero-content">
-        <h1 data-en="Protect Your Home With Style"
-            data-te="మీ ఇంటిని అందంగా దోమల నుండి రక్షించుకోండి">
-            Protect Your Home With Style
+        <span class="tag">PREMIUM QUALITY • BEST DESIGNS</span>
+        <h1 data-en="Fresh Air. No Mosquitoes. Beautiful Homes."
+            data-te="స్వచ్ఛమైన గాలి. దోమల బాధ లేదు. అందమైన ఇల్లు.">
+            Fresh Air. No Mosquitoes. Beautiful Homes.
         </h1>
-
-        <p data-en="Premium Aluminium Mosquito Mesh Doors. Beautiful designs, quality materials and affordable prices for your home."
-           data-te="ప్రీమియం అల్యూమినియం దోమతెర తలుపులు. మీ ఇంటికి అందమైన డిజైన్లు, నాణ్యమైన మెటీరియల్స్ మరియు సరసమైన ధరలు.">
-           Premium Aluminium Mosquito Mesh Doors. Beautiful designs, quality materials and affordable prices for your home.
+        <p data-en="Discover stylish aluminium mosquito mesh doors for your home. Quality, protection and elegance together."
+           data-te="మీ ఇంటి కోసం అందమైన అల్యూమినియం దోమతెర తలుపులను ఎంచుకోండి. నాణ్యత, రక్షణ మరియు అందం ఒకేచోట.">
+           Discover stylish aluminium mosquito mesh doors for your home. Quality, protection and elegance together.
         </p>
-
-        <a href="#products" class="btn"
-           data-en="Explore Doors" data-te="తలుపులను చూడండి">
-           Explore Doors
-        </a>
+        <a href="#products" class="main-btn" data-en="Explore Collection" data-te="మా కలెక్షన్ చూడండి">Explore Collection</a>
     </div>
 </section>
 
-<section class="section" id="products">
-    <div class="heading">
-        <h2 data-en="Our Door Collection" data-te="మా తలుపుల కలెక్షన్">
-            Our Door Collection
-        </h2>
+<section class="owner-info">
+    <div>
+        <h2 data-en="Welcome to MeshDoor" data-te="మెష్‌డోర్‌కు స్వాగతం">Welcome to MeshDoor</h2>
+        <p>Quality Aluminium Mosquito Mesh Doors</p>
+    </div>
+    <div class="owner-details">
+        <p><strong>Owner:</strong> <span id="ownerName">MeshDoor Team</span></p>
+        <p><strong>Location:</strong> <span id="ownerVillage">Your Village, Guntur</span></p>
+        <p><strong>Phone:</strong> +91 7659978642</p>
+        <a href="tel:+917659978642">Call Owner</a>
+    </div>
+</section>
 
-        <p data-en="Choose your favourite aluminium mosquito mesh door"
-           data-te="మీకు నచ్చిన అల్యూమినియం దోమతెర తలుపును ఎంచుకోండి">
-           Choose your favourite aluminium mosquito mesh door
+<section class="products-section" id="products">
+    <div class="section-heading">
+        <span>OUR COLLECTION</span>
+        <h2 data-en="Choose Your Perfect Door" data-te="మీకు నచ్చిన తలుపును ఎంచుకోండి">Choose Your Perfect Door</h2>
+        <p data-en="Explore our latest aluminium mosquito mesh door models."
+           data-te="మా కొత్త అల్యూమినియం దోమతెర తలుపుల మోడళ్లను చూడండి.">
+           Explore our latest aluminium mosquito mesh door models.
         </p>
     </div>
 
-    <input type="text" class="search" id="search"
-           placeholder="Search door models..."
-           oninput="displayProducts()">
+    <input type="text" id="search" class="search"
+           placeholder="Search door models..." oninput="displayProducts()">
 
     <div class="products" id="productList"></div>
 </section>
 
-<section class="about" id="about">
-    <h2 data-en="Why Choose Us?" data-te="మమ్మల్ని ఎందుకు ఎంచుకోవాలి?">
-        Why Choose Us?
+<section class="contact-section" id="contact">
+    <h2 data-en="Need Help? Contact Our Owner"
+        data-te="సహాయం కావాలా? మా యజమానిని సంప్రదించండి">
+        Need Help? Contact Our Owner
     </h2>
-
-    <p data-en="We provide quality aluminium mosquito mesh doors with attractive designs. Our goal is to protect your home from mosquitoes while maintaining ventilation and a beautiful appearance. Contact us for product details and orders."
-       data-te="మేము ఆకర్షణీయమైన డిజైన్లతో నాణ్యమైన అల్యూమినియం దోమతెర తలుపులను అందిస్తాము. మీ ఇంటికి గాలి మరియు వెలుతురు అందేలా చేస్తూ దోమల నుండి రక్షణ కల్పించడం మా లక్ష్యం. వివరాలు మరియు ఆర్డర్ల కోసం మమ్మల్ని సంప్రదించండి.">
-       We provide quality aluminium mosquito mesh doors with attractive designs. Our goal is to protect your home from mosquitoes while maintaining ventilation and a beautiful appearance. Contact us for product details and orders.
+    <p data-en="Unable to place an order? We are happy to help you."
+       data-te="మీరు ఆర్డర్ చేయలేకపోతున్నారా? మేము మీకు సహాయం చేస్తాము.">
+       Unable to place an order? We are happy to help you.
     </p>
+    <a href="tel:+917659978642" class="main-btn">Call: 7659978642</a>
+    <a href="https://wa.me/917659978642" class="whatsapp-btn" target="_blank">WhatsApp Owner</a>
 </section>
 
-<section class="contact" id="contact">
-    <h2 data-en="Need Help Ordering?" data-te="ఆర్డర్ చేయడానికి సహాయం కావాలా?">
-        Need Help Ordering?
-    </h2>
+</main>
 
-    <p data-en="Contact our owner directly for assistance."
-       data-te="సహాయం కోసం నేరుగా యజమానిని సంప్రదించండి.">
-       Contact our owner directly for assistance.
-    </p>
+<!-- OWNER LOGIN -->
+<div class="modal" id="loginModal">
+    <div class="modal-box">
+        <span class="close" onclick="closeLogin()">&times;</span>
+        <h2>Owner Login</h2>
+        <p>Only authorized owner can access this panel.</p>
+        <input type="password" id="ownerPassword" placeholder="Enter Owner Password">
+        <button class="main-btn" onclick="ownerLogin()">Login</button>
+        <p id="loginError"></p>
+    </div>
+</div>
 
-    <a href="tel:+917659978642" class="btn"
-       data-en="Call Owner" data-te="యజమానికి కాల్ చేయండి">
-       Call Owner
-    </a>
+<!-- OWNER DASHBOARD -->
+<section class="admin" id="adminSide">
+    <div class="admin-header">
+        <div>
+            <h1>Owner Dashboard</h1>
+            <p>Manage your aluminium mesh door store</p>
+        </div>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="admin-stats">
+        <div><h2 id="totalDoors">0</h2><p>Total Door Models</p></div>
+        <div><h2 id="totalOrders">0</h2><p>Total Orders</p></div>
+    </div>
+
+    <div class="admin-card">
+        <h2 id="formTitle">Add New Door</h2>
+        <form id="doorForm">
+            <label>Door Model Name</label>
+            <input type="text" id="doorName" required placeholder="Enter door name">
+
+            <label>Door Price (₹)</label>
+            <input type="number" id="doorPrice" min="1" required placeholder="Enter price">
+
+            <label>Door Description</label>
+            <textarea id="doorDescription" required placeholder="Enter door details"></textarea>
+
+            <label>Upload Door Image</label>
+            <input type="file" id="doorImage" accept="image/*">
+
+            <button type="submit" class="main-btn">Save Door</button>
+            <button type="button" class="cancel-btn" onclick="resetDoorForm()">Cancel</button>
+        </form>
+    </div>
+
+    <div class="admin-card">
+        <h2>Manage Door Models</h2>
+        <div id="adminProducts"></div>
+    </div>
+
+    <div class="admin-card">
+        <h2>Customer Orders</h2>
+        <div id="ordersList"></div>
+    </div>
+
+    <div class="admin-card">
+        <h2>Owner Information</h2>
+        <label>Owner Name</label>
+        <input type="text" id="editOwnerName" placeholder="Owner name">
+
+        <label>Village / City</label>
+        <input type="text" id="editOwnerVillage" placeholder="Your village or city">
+
+        <button class="main-btn" onclick="saveOwnerInfo()">Update Information</button>
+    </div>
 </section>
 
-<footer>
-    <p>© 2026 MESHDOOR | Aluminium Mosquito Mesh Doors</p>
-    <p>Contact: +91 7659978642</p>
-</footer>
-
-<a class="whatsapp"
-   href="https://wa.me/917659978642"
-   target="_blank">
-   WhatsApp
-</a>
-
+<!-- CUSTOMER ORDER FORM -->
 <div class="modal" id="orderModal">
-    <div class="modal-content">
-
-        <span class="close" onclick="closeForm()">&times;</span>
-
-        <h2 data-en="Place Your Order" data-te="మీ ఆర్డర్ ఇవ్వండి">
-            Place Your Order
-        </h2>
-
-        <p data-en="Enter your details below."
-           data-te="క్రింద మీ వివరాలను నమోదు చేయండి.">
-           Enter your details below.
-        </p>
+    <div class="modal-box">
+        <span class="close" onclick="closeOrder()">&times;</span>
+        <h2>Place Your Order</h2>
 
         <div class="selected">
-            <strong id="selectedDoor"></strong><br>
-            <strong id="selectedPrice"></strong>
+            <h3 id="selectedDoor"></h3>
+            <p id="selectedPrice"></p>
         </div>
 
         <form id="orderForm">
+            <label>Customer Name</label>
+            <input type="text" id="customerName" required placeholder="Enter your name">
 
-            <label data-en="Your Name" data-te="మీ పేరు">Your Name</label>
-            <input type="text" id="customerName"
-                   required placeholder="Enter your name">
+            <label>Phone Number</label>
+            <input type="tel" id="customerPhone" pattern="[0-9]{10}" required placeholder="10 digit phone number">
 
-            <label data-en="Phone Number" data-te="ఫోన్ నంబర్">Phone Number</label>
-            <input type="tel" id="phone"
-                   pattern="[0-9]{10}" required
-                   placeholder="10 digit mobile number">
+            <label>Full Address</label>
+            <textarea id="customerAddress" required placeholder="Enter your full address"></textarea>
 
-            <label data-en="Full Address" data-te="పూర్తి చిరునామా">Full Address</label>
-            <textarea id="address" required
-                      placeholder="Enter your full address"></textarea>
+            <label>City / Village</label>
+            <input type="text" id="customerCity" required placeholder="Enter your village or city">
 
-            <label data-en="City / Village" data-te="నగరం / గ్రామం">City / Village</label>
-            <input type="text" id="city"
-                   required placeholder="Enter your city or village">
-
-            <button type="submit" class="btn"
-                    data-en="Submit Order" data-te="ఆర్డర్ సమర్పించండి">
-                Submit Order
-            </button>
-
+            <button type="submit" class="main-btn">Confirm Order</button>
         </form>
     </div>
 </div>
+
+<!-- ORDER MESSAGE LINKS -->
+<div class="modal" id="messageModal">
+    <div class="modal-box">
+        <h2>Order Details Ready!</h2>
+        <p>Your order details are ready. Choose how to notify the owner.</p>
+        <a id="smsLink" class="main-btn message-link">Send Normal SMS</a>
+        <a id="whatsappLink" class="whatsapp-btn message-link" target="_blank">Send WhatsApp Message</a>
+        <button class="cancel-btn" onclick="closeMessages()">Close</button>
+        <p class="note">Please press Send in your messaging app to deliver the order.</p>
+    </div>
+</div>
+
+<footer>
+    <h2>MESHDOOR</h2>
+    <p>Aluminium Mosquito Mesh Doors</p>
+    <p>Owner Contact: +91 7659978642</p>
+    <p>© 2026 MeshDoor. All Rights Reserved.</p>
+</footer>
 
 <script src="script.js"></script>
 </body>
