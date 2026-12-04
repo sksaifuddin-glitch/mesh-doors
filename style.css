@@ -6,32 +6,44 @@
     font-family: Arial, sans-serif;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    background: #f8f8f6;
+    background: #f5f6f4;
     color: #222;
 }
 
 header {
-    background: #202b32;
-    color: white;
+    background: #152a32;
     padding: 18px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
 }
 
-.logo {
-    font-size: 27px;
+.logo, footer h2 {
+    color: white;
+    font-size: 28px;
     font-weight: bold;
-    color: #ff9d35;
+    letter-spacing: 2px;
+}
+
+.logo span, footer h2 {
+    color: #f5a33c;
 }
 
 nav {
     display: flex;
     align-items: center;
     gap: 22px;
+    flex-wrap: wrap;
 }
 
 nav a {
@@ -41,84 +53,198 @@ nav a {
 }
 
 nav a:hover {
-    color: #ff9d35;
+    color: #f5a33c;
 }
 
-select {
-    padding: 9px;
-    border-radius: 5px;
+button {
+    cursor: pointer;
+}
+
+.owner-btn, .logout-btn {
+    background: #f5a33c;
     border: none;
+    color: #152a32;
+    padding: 11px 18px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.welcome {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(120deg, #101d25dd, #152a32cc),
+    url("images/banner.jpg") center/cover;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.welcome-box {
+    background: #ffffffee;
+    padding: 45px 30px;
+    border-radius: 15px;
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 40px #0005;
+}
+
+.welcome-box h1 {
+    font-size: 42px;
+    color: #152a32;
+    margin-bottom: 12px;
+}
+
+.welcome-box h1 span {
+    color: #ed922c;
+}
+
+.welcome-box p {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.welcome-box h2 {
+    font-size: 19px;
+    margin-bottom: 22px;
+}
+
+.welcome-box button {
+    background: #152a32;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    margin: 7px;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.welcome-box button:hover {
+    background: #ed922c;
 }
 
 .hero {
-    min-height: 430px;
-    background: linear-gradient(90deg, rgba(0,0,0,.8), rgba(0,0,0,.2)),
+    min-height: 540px;
+    background: linear-gradient(90deg, #101d25e8, #101d2540),
     url("images/banner.jpg") center/cover;
     display: flex;
     align-items: center;
-    padding: 50px 8%;
+    padding: 60px 9%;
     color: white;
 }
 
 .hero-content {
-    max-width: 600px;
+    max-width: 680px;
+}
+
+.tag {
+    color: #ffc36f;
+    letter-spacing: 2px;
+    font-size: 13px;
+    font-weight: bold;
 }
 
 .hero h1 {
-    font-size: 45px;
-    margin-bottom: 18px;
+    font-size: 49px;
+    line-height: 1.2;
+    margin: 22px 0;
 }
 
 .hero p {
-    font-size: 18px;
-    line-height: 1.7;
-    margin-bottom: 25px;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 30px;
 }
 
-.btn {
-    background: #ff982e;
-    color: white;
-    padding: 13px 25px;
-    border: 0;
-    border-radius: 5px;
-    text-decoration: none;
-    cursor: pointer;
-    font-size: 15px;
+.main-btn {
     display: inline-block;
+    background: #ed922c;
+    color: white;
+    text-decoration: none;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 5px;
+    font-size: 15px;
+    cursor: pointer;
+    text-align: center;
 }
 
-.btn:hover {
-    background: #e77d16;
+.main-btn:hover {
+    background: #cf7417;
 }
 
-.section {
-    padding: 55px 7%;
+.owner-info {
+    padding: 35px 8%;
+    background: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    border-bottom: 1px solid #eee;
 }
 
-.heading {
+.owner-info h2 {
+    color: #152a32;
+    margin-bottom: 10px;
+}
+
+.owner-info p {
+    margin: 8px 0;
+    color: #666;
+}
+
+.owner-details a {
+    display: inline-block;
+    margin-top: 8px;
+    color: #e48620;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.products-section {
+    padding: 65px 7%;
+}
+
+.section-heading {
     text-align: center;
     margin-bottom: 35px;
 }
 
-.heading h2 {
-    font-size: 32px;
-    color: #263640;
-    margin-bottom: 10px;
+.section-heading span {
+    color: #e48620;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
 }
 
-.heading p {
+.section-heading h2 {
+    color: #152a32;
+    font-size: 34px;
+    margin: 12px 0;
+}
+
+.section-heading p {
     color: #777;
+    line-height: 1.6;
 }
 
 .search {
     display: block;
     width: 100%;
-    max-width: 400px;
-    margin: 0 auto 30px;
-    padding: 13px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    font-size: 15px;
+    max-width: 420px;
+    padding: 14px;
+    margin: 0 auto 35px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+}
+
+.search:focus, input:focus, textarea:focus {
+    border-color: #ed922c;
 }
 
 .products {
@@ -131,17 +257,18 @@ select {
     background: white;
     border-radius: 10px;
     overflow: hidden;
-    box-shadow: 0 3px 15px #00000012;
+    box-shadow: 0 4px 18px #00000012;
     transition: .3s;
 }
 
 .card:hover {
-    transform: translateY(-6px);
+    transform: translateY(-7px);
+    box-shadow: 0 8px 25px #0002;
 }
 
 .card img {
     width: 100%;
-    height: 230px;
+    height: 240px;
     object-fit: cover;
     background: #ddd;
 }
@@ -151,66 +278,60 @@ select {
 }
 
 .card h3 {
-    font-size: 20px;
+    color: #152a32;
     margin-bottom: 10px;
 }
 
 .card p {
     color: #777;
-    line-height: 1.5;
+    line-height: 1.6;
+    min-height: 45px;
     margin-bottom: 12px;
 }
 
 .price {
-    color: #e77d16;
-    font-size: 22px;
+    color: #e48620;
+    font-size: 23px;
     font-weight: bold;
     margin-bottom: 15px;
 }
 
-.card button {
+.card .main-btn {
     width: 100%;
 }
 
-.about {
-    background: #263640;
+.contact-section {
+    background: #152a32;
     color: white;
     text-align: center;
-    padding: 55px 10%;
+    padding: 65px 20px;
 }
 
-.about h2 {
+.contact-section h2 {
     font-size: 30px;
     margin-bottom: 15px;
 }
 
-.about p {
-    line-height: 1.8;
+.contact-section p {
     color: #ddd;
-    max-width: 750px;
-    margin: auto;
+    margin-bottom: 25px;
 }
 
-.contact {
-    text-align: center;
-    padding: 50px 20px;
-}
-
-.contact h2 {
-    font-size: 30px;
-    margin-bottom: 15px;
-}
-
-.contact p {
-    margin-bottom: 20px;
-    color: #666;
+.whatsapp-btn {
+    display: inline-block;
+    background: #20b95a;
+    color: white;
+    padding: 14px 23px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin: 5px;
 }
 
 footer {
-    background: #202b32;
+    background: #101d25;
     color: white;
     text-align: center;
-    padding: 22px;
+    padding: 30px;
     line-height: 2;
 }
 
@@ -218,99 +339,232 @@ footer {
     display: none;
     position: fixed;
     inset: 0;
-    background: #0009;
-    z-index: 10;
-    overflow: auto;
+    z-index: 15;
+    background: #000a;
+    overflow-y: auto;
     padding: 20px;
 }
 
-.modal-content {
+.modal-box {
     background: white;
-    max-width: 480px;
-    margin: 35px auto;
-    padding: 28px;
-    border-radius: 10px;
+    max-width: 470px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 12px;
     position: relative;
 }
 
-.modal-content h2 {
-    margin-bottom: 8px;
-    color: #263640;
+.modal-box h2 {
+    color: #152a32;
+    margin-bottom: 15px;
 }
 
-.modal-content p {
-    margin-bottom: 18px;
+.modal-box p {
     color: #777;
+    line-height: 1.6;
+    margin-bottom: 15px;
 }
 
 .close {
     position: absolute;
-    right: 18px;
-    top: 15px;
-    font-size: 27px;
+    top: 12px;
+    right: 20px;
+    font-size: 28px;
     cursor: pointer;
 }
 
-.modal input,
-.modal textarea {
-    width: 100%;
-    padding: 12px;
-    margin: 8px 0 15px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    font-size: 15px;
+.modal-box label, .admin-card label {
+    display: block;
+    margin: 12px 0 5px;
+    font-weight: bold;
+    color: #333;
 }
 
-.modal textarea {
-    height: 85px;
+.modal-box input, .modal-box textarea,
+.admin-card input, .admin-card textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 12px;
+    outline: none;
+}
+
+.modal-box textarea, .admin-card textarea {
+    min-height: 85px;
     resize: vertical;
 }
 
-.modal button {
+.modal-box button {
     width: 100%;
 }
 
 .selected {
-    background: #fff5e9;
-    padding: 12px;
-    margin-bottom: 15px;
-    border-radius: 5px;
-    color: #333;
+    background: #fff4e4;
+    padding: 15px;
+    border-radius: 6px;
+    margin: 15px 0;
 }
 
-.whatsapp {
-    position: fixed;
-    bottom: 22px;
-    right: 22px;
-    background: #25d366;
+.message-link {
+    width: 100%;
+    margin: 8px 0;
+}
+
+.note {
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+#loginError {
+    color: red;
+    margin-top: 12px;
+}
+
+.admin {
+    display: none;
+    min-height: 100vh;
+    padding: 40px 7%;
+    background: #f1f3f5;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.admin-header h1 {
+    color: #152a32;
+}
+
+.admin-header p {
+    color: #777;
+    margin-top: 8px;
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.admin-stats div {
+    background: #152a32;
     color: white;
-    padding: 14px 18px;
-    border-radius: 30px;
-    text-decoration: none;
-    z-index: 5;
-    font-weight: bold;
+    padding: 25px;
+    border-radius: 9px;
 }
 
-@media (max-width: 600px) {
+.admin-stats h2 {
+    color: #f5a33c;
+    font-size: 30px;
+}
+
+.admin-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 15px #0000000d;
+}
+
+.admin-card h2 {
+    color: #152a32;
+    margin-bottom: 20px;
+}
+
+.admin-card .main-btn {
+    margin-top: 10px;
+}
+
+.cancel-btn {
+    background: #777;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.admin-product, .order-item {
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 7px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.admin-product img {
+    width: 80px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.admin-product button, .order-item button {
+    border: none;
+    padding: 9px 13px;
+    border-radius: 5px;
+    margin: 3px;
+    cursor: pointer;
+}
+
+.edit-btn {
+    background: #e99a37;
+    color: white;
+}
+
+.delete-btn {
+    background: #d94343;
+    color: white;
+}
+
+@media(max-width:650px) {
     header {
         justify-content: center;
     }
 
     nav {
-        gap: 12px;
-        flex-wrap: wrap;
         justify-content: center;
-    }
-
-    .hero h1 {
-        font-size: 32px;
+        gap: 13px;
     }
 
     .hero {
-        min-height: 380px;
+        min-height: 440px;
+        padding: 35px 7%;
     }
 
-    .section {
-        padding: 40px 5%;
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .owner-info {
+        padding: 30px 7%;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .products-section {
+        padding: 45px 5%;
+    }
+
+    .admin {
+        padding: 30px 5%;
+    }
+
+    .modal-box {
+        padding: 25px 18px;
     }
 }
