@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MeshDoor | Aluminium Mosquito Mesh Doors</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">MESHDOOR</div>
+    <nav>
+        <a href="#home" data-en="Home" data-te="హోమ్">Home</a>
+        <a href="#products" data-en="Our Doors" data-te="మా తలుపులు">Our Doors</a>
+        <a href="#about" data-en="About" data-te="మా గురించి">About</a>
+        <a href="#contact" data-en="Contact" data-te="సంప్రదించండి">Contact</a>
+
+        <select id="language" onchange="changeLanguage()">
+            <option value="en">English</option>
+            <option value="te">తెలుగు</option>
+        </select>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1 data-en="Protect Your Home With Style"
+            data-te="మీ ఇంటిని అందంగా దోమల నుండి రక్షించుకోండి">
+            Protect Your Home With Style
+        </h1>
+
+        <p data-en="Premium Aluminium Mosquito Mesh Doors. Beautiful designs, quality materials and affordable prices for your home."
+           data-te="ప్రీమియం అల్యూమినియం దోమతెర తలుపులు. మీ ఇంటికి అందమైన డిజైన్లు, నాణ్యమైన మెటీరియల్స్ మరియు సరసమైన ధరలు.">
+           Premium Aluminium Mosquito Mesh Doors. Beautiful designs, quality materials and affordable prices for your home.
+        </p>
+
+        <a href="#products" class="btn"
+           data-en="Explore Doors" data-te="తలుపులను చూడండి">
+           Explore Doors
+        </a>
+    </div>
+</section>
+
+<section class="section" id="products">
+    <div class="heading">
+        <h2 data-en="Our Door Collection" data-te="మా తలుపుల కలెక్షన్">
+            Our Door Collection
+        </h2>
+
+        <p data-en="Choose your favourite aluminium mosquito mesh door"
+           data-te="మీకు నచ్చిన అల్యూమినియం దోమతెర తలుపును ఎంచుకోండి">
+           Choose your favourite aluminium mosquito mesh door
+        </p>
+    </div>
+
+    <input type="text" class="search" id="search"
+           placeholder="Search door models..."
+           oninput="displayProducts()">
+
+    <div class="products" id="productList"></div>
+</section>
+
+<section class="about" id="about">
+    <h2 data-en="Why Choose Us?" data-te="మమ్మల్ని ఎందుకు ఎంచుకోవాలి?">
+        Why Choose Us?
+    </h2>
+
+    <p data-en="We provide quality aluminium mosquito mesh doors with attractive designs. Our goal is to protect your home from mosquitoes while maintaining ventilation and a beautiful appearance. Contact us for product details and orders."
+       data-te="మేము ఆకర్షణీయమైన డిజైన్లతో నాణ్యమైన అల్యూమినియం దోమతెర తలుపులను అందిస్తాము. మీ ఇంటికి గాలి మరియు వెలుతురు అందేలా చేస్తూ దోమల నుండి రక్షణ కల్పించడం మా లక్ష్యం. వివరాలు మరియు ఆర్డర్ల కోసం మమ్మల్ని సంప్రదించండి.">
+       We provide quality aluminium mosquito mesh doors with attractive designs. Our goal is to protect your home from mosquitoes while maintaining ventilation and a beautiful appearance. Contact us for product details and orders.
+    </p>
+</section>
+
+<section class="contact" id="contact">
+    <h2 data-en="Need Help Ordering?" data-te="ఆర్డర్ చేయడానికి సహాయం కావాలా?">
+        Need Help Ordering?
+    </h2>
+
+    <p data-en="Contact our owner directly for assistance."
+       data-te="సహాయం కోసం నేరుగా యజమానిని సంప్రదించండి.">
+       Contact our owner directly for assistance.
+    </p>
+
+    <a href="tel:+917659978642" class="btn"
+       data-en="Call Owner" data-te="యజమానికి కాల్ చేయండి">
+       Call Owner
+    </a>
+</section>
+
+<footer>
+    <p>© 2026 MESHDOOR | Aluminium Mosquito Mesh Doors</p>
+    <p>Contact: +91 7659978642</p>
+</footer>
+
+<a class="whatsapp"
+   href="https://wa.me/917659978642"
+   target="_blank">
+   WhatsApp
+</a>
+
+<div class="modal" id="orderModal">
+    <div class="modal-content">
+
+        <span class="close" onclick="closeForm()">&times;</span>
+
+        <h2 data-en="Place Your Order" data-te="మీ ఆర్డర్ ఇవ్వండి">
+            Place Your Order
+        </h2>
+
+        <p data-en="Enter your details below."
+           data-te="క్రింద మీ వివరాలను నమోదు చేయండి.">
+           Enter your details below.
+        </p>
+
+        <div class="selected">
+            <strong id="selectedDoor"></strong><br>
+            <strong id="selectedPrice"></strong>
+        </div>
+
+        <form id="orderForm">
+
+            <label data-en="Your Name" data-te="మీ పేరు">Your Name</label>
+            <input type="text" id="customerName"
+                   required placeholder="Enter your name">
+
+            <label data-en="Phone Number" data-te="ఫోన్ నంబర్">Phone Number</label>
+            <input type="tel" id="phone"
+                   pattern="[0-9]{10}" required
+                   placeholder="10 digit mobile number">
+
+            <label data-en="Full Address" data-te="పూర్తి చిరునామా">Full Address</label>
+            <textarea id="address" required
+                      placeholder="Enter your full address"></textarea>
+
+            <label data-en="City / Village" data-te="నగరం / గ్రామం">City / Village</label>
+            <input type="text" id="city"
+                   required placeholder="Enter your city or village">
+
+            <button type="submit" class="btn"
+                    data-en="Submit Order" data-te="ఆర్డర్ సమర్పించండి">
+                Submit Order
+            </button>
+
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
